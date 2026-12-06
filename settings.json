@@ -7,20 +7,26 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+	"edit_predictions": {
+		"provider": "ollama",
+	},
 	"language_models": {
-		"opencode": { "show_zen_models": false },
+		"opencode": { "show_go_models": true, "show_zen_models": false },
 	},
 	"cli_default_open_behavior": "new_window",
-	"diff_view_style": "split",
+	"diff_view_style": "unified",
 	"gutter": { "line_numbers": true },
 	"agent": {
+		"expand_edit_card": true,
+		"thinking_display": "always_collapsed",
+		"enable_feedback": true,
+		"button": true,
+		"threads_sidebar": { "position": "right" },
 		"sandbox_permissions": { "allow_unsandboxed": true },
 		"default_profile": "write",
 		"tool_permissions": {
 			"tools": {
-				"fetch": {
-					"default": "allow",
-				},
+				"fetch": { "default": "allow" },
 				"move_path": {
 					"default": "allow",
 				},
@@ -37,23 +43,30 @@
 		},
 		"dock": "right",
 		"default_model": {
-			"effort": "high",
+			"effort": "xhigh",
 			"enable_thinking": true,
 			"provider": "opencode",
-			"model": "go/deepseek-v4.1-flash",
+			"model": "go/grok-4.7",
 		},
 		"commit_message_model": {
-			"provider": "x_ai",
-			"model": "grok-4-1-fast-non-reasoning",
+			"provider": "opencode",
+			"model": "go/deepseek-v4.1-flash",
 		},
 		"favorite_models": [],
 		"model_parameters": [],
 	},
 	"close_on_file_delete": true,
 	"agent_servers": {
+		"amp-acp": {
+			"default_config_options": {
+				"reasoning-effort": "medium",
+				"amp-model": "deepseek/deepseek-v4.1-flash-1017",
+			},
+			"type": "registry",
+		},
 		"opencode": {
 			"default_config_options": {
-				"mode": "build",
+				"mode": "plan",
 				"effort": "low",
 				"model": "opencode-go/deepseek-v4.1-flash",
 			},
@@ -172,6 +185,26 @@
 	"ui_font_size": 15.0,
 	"ui_font_weight": 500.0,
 	"lsp": {
+		"gopls": {
+			"binary": {
+				"path": "/Users/obapelumi/go/bin/gopls",
+			},
+		},
+		"vtsls": {
+			"settings": {
+				"typescript": {
+					"updateImportsOnFileMove": {
+						"enabled": "always",
+					},
+				},
+				"javascript": {
+					"updateImportsOnFileMove": {
+						"enabled": "always",
+					},
+				},
+			},
+			"enable_lsp_tasks": true,
+		},
 		"eslint": {
 			"settings": {
 				"onIgnoredFiles": "off",
